@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{Sharp calibration gaps for Gaussian forecasts under bounded density distortion}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish sharp worst-case differences between conditional quantile and threshold calibration for Gaussian predictive distributions. In addition to bounding the forecast scale ratio by $K$, we require the conditional outcome-to-forecast density ratio to lie in $[1/R,R]$. The exact supremum of the absolute discrepancy in either direction has two regimes separated by $K=R^2$. Explicit globally calibrated extremizing sequences have smooth positive conditional outcome densities and can have a smooth forecast-parameter density. The parameter law and location range may vary. This sharpness result strengthens the unconstrained location--scale result; it does not solve the extremum for a prescribed joint parameter law or Gaussian conditional outcomes.
+\end{abstract}
+
+\section{Problem and setting}
+Conditional calibration diagnostics address distinct aspects of probabilistic forecast quality \cite{gr}. The Gaussian counterexamples of \cite{ep} use uniformly distributed location and scale and keep the conditional outcome density within a factor of two of the forecast density. That work derives a general change-of-conditioning bound but explicitly leaves the global calibrated-system extremum untreated. A companion note \cite{r09} establishes global sharpness for a compactly supported location--scale family without density distortion constraints. Here we determine the sharp bound with both scale and density-ratio constraints in the Gaussian forecast family.
+
+Let $F_{m,s}(t)=\Phi((t-m)/s)$ and $f_{m,s}(t)=\varphi((t-m)/s)/s$, where $\Phi,\varphi$ are the standard normal CDF and density. Assume $S\in[1,K]$, $K>1$, and $M\mid S$ admits a density. Scaling by a common constant reduces any positive minimum scale to one. Let $G_{m,s}$ be the conditional outcome CDF with density $g_{m,s}$ satisfying
+\begin{equation}
+ R^{-1} f_{m,s}(y)\le g_{m,s}(y)\le R f_{m,s}(y)
+ \quad\text{a.e.},\qquad R>1. \label{eq:density}
+\end{equation}
+The constraint concerns conditional densities, not a ratio of forecast standard deviations or an assumption that the outcome law is Gaussian.
+
+Write $Q_a=F^{-1}(a)$ for $0<a<1$. Conditional exceedance/quantile calibration (CC) means $\Prob(Y\le Q_a\mid Q_a)=a$ a.s.\ for every fixed $a$. Threshold calibration (TC) means $\Prob(Y\le t\mid F(t))=F(t)$ a.s.\ for every fixed $t$. Positive conditional densities ensure the relevant quantiles are unique. On a common fibre $Q_a=t$, equivalently $F(t)=a$, consider the respective conditional probabilities minus $a$. We measure the largest absolute error in the other diagnostic when one is exact, using the essential supremum over attainable interior fibres $(a,t)$ (Lebesgue measure). This avoids assigning meaning to arbitrary conditional versions on null sets.
+
+\section{Exact upper bound}
+Define
+\[
+ A(a)=\min\{(1-1/R)a,(R-1)(1-a)\},\quad
+ B(a)=\min\{(R-1)a,(1-1/R)(1-a)\}.
+\]
+\begin{theorem}
+Under \eqref{eq:density}, if either CC or TC holds, the error $e$ of the other diagnostic obeys, on almost every attainable fibre,
+\begin{equation}
+ -\frac{(K-1)A(a)B(a)}{A(a)+KB(a)}
+ \le e\le
+ \frac{(K-1)A(a)B(a)}{KA(a)+B(a)}. \label{eq:point}
+\end{equation}
+Both endpoints are sharp as limits of globally calibrated laws at every fixed interior $a$ in continuous versions on open fibre regions, allowing the parameter law to vary. The sharp supremum of the absolute error over this family is
+\begin{equation}
+ D(K,R)=
+ \begin{cases}
+ (1-1/R)\dfrac{\sqrt K-1}{\sqrt K+1},& K\le R^2,\\[5pt]
+ \dfrac{(R-1)(K-1)}{(R+1)(K+R)},& K>R^2.
+ \end{cases} \label{eq:bound}
+\end{equation}
+For $K=1$ or $R=1$ the supremum is zero.
+\end{theorem}
+\begin{proof}[Upper bound]
+Put $h(a)=\Phi^{-1}(a)$. Conditional on $S=s$, the map $m\mapsto Q_a=m+sh(a)$ has Jacobian one. If $w_s(m)$ is the conditional density of $M\mid S=s$ and $\nu$ is the law of $S$, the conditional scale law given $Q_a=t$ is proportional to $w_s(t-sh(a))\nu(ds)$. For fixed $t$, the map $a\mapsto m=t-sh(a)$ has absolute Jacobian $s h'(a)$, so the conditional scale law given $F(t)=a$ has the same measure weighted by $s$. The factor $h'(a)$ cancels. These density formulas hold for almost every conditioning value and jointly a.e.\ by Fubini. In both cases the integrand is $G_{t-sh(a),s}(t)$. Thus the transfer weight is $s$ or $1/s$, whose largest to smallest ratio is at most $K$. This is the known fibre reweighting mechanism \cite{ep}.
+
+Integrating \eqref{eq:density} over both half-lines gives
+\[
+ \max\{a/R,1-R(1-a)\}\le G_{m,s}(t)
+ \le\min\{Ra,1-(1-a)/R\}
+\]
+on the fibre, i.e.\ $a-A\le G\le a+B$. Under exact source calibration, $H=(G-a+A)/(A+B)$ lies in $[0,1]$ with mean $p=A/(A+B)$. The known odds reweighting inequality \cite{ep,cf} bounds its target mean between $p/(p+K(1-p))$ and $Kp/(Kp+1-p)$. Indeed, separately bound the weighted expectations of $H$ and $1-H$ using the extreme weights. Undoing normalization gives \eqref{eq:point}.
+
+For maximization let $m_0=1-1/R$. The positive upper gap in \eqref{eq:point} is linear increasing for $a\le1/(R+1)$, since $A=m_0a$, $B=Rm_0a$, and linear decreasing for $a\ge R/(R+1)$, since $A=Rm_0(1-a)$, $B=m_0(1-a)$. On the middle interval it is
+\[
+ m_0(K-1)\frac{a(1-a)}{Ka+1-a}.
+\]
+Differentiation gives the unique unconstrained maximizer $a=1/(1+\sqrt K)$. The maximizer with the middle-interval constraint is $a_*=1/(1+\min(\sqrt K,R))$. Substitution gives \eqref{eq:bound}. Replacing $a$ by $1-a$ exchanges $A$ and $B$, so the maximum magnitude of the negative lower bound is the same. If $K=1$ the weights agree; if $R=1$ the true conditional density equals the forecast density. Both cases give zero.
+\end{proof}
+
+\section{Global sharpness in the Gaussian family}
+It remains to construct valid densities satisfying every source calibration identity simultaneously; a sharp bound on a single fibre alone does not ensure this.
+
+Fix $a_0\in(0,1)$, write $A=A(a_0)$, $B=B(a_0)$, $\rho=A/B$, $p=A/(A+B)$, and choose $0<\kappa<1$. For $0<\delta<\min(a_0,1-a_0)(1-\kappa)$ let $r$ be a tent function, zero outside $[\delta,1-\delta]$, linear on either side of its peak $\kappa B$ at $a_0$. Put $r_1=r$ and $r_2=-\rho r$. The nonzero slopes of $r$ are $\kappa B/(a_0-\delta)$ and $-\kappa B/(1-\delta-a_0)$. Since $B\le(R-1)a_0$ and $B\le m_0(1-a_0)$, both slopes are strictly in $(-m_0,R-1)$. The same follows for $-\rho r$ from $A\le m_0a_0$ and $A\le(R-1)(1-a_0)$. Convolution with a symmetric smooth probability kernel of radius less than $\delta/2$ retains these strict inequalities with a uniform margin $\eta>0$, retains compact interior support, and approximates the tent peak. Below $r$ denotes the smoothed function.
+
+For the moment take two scales, independent of $M\sim\mathrm{Unif}[0,L]$. Assign the high residual $r_1$ to one regime and $r_2$ to the other. Let $\chi(t)\in[0,1]$ be a smooth cutoff with a nonempty plateau where $\chi=1$. Choose its support so that for every $a$ in the residual support, $t$ in the cutoff support and $1\le s\le K$,
+\[
+ 0<t-sh(a)<L.
+\]
+This is possible since $h(a)$ is bounded on the residual support, by making $L$ sufficiently large. The derivative of $\chi$ can be made arbitrarily small by further enlarging the location range. Define the conditional outcome CDF
+\[
+ G_{m,j}(t)=F_{m,s_j}(t)+\chi(t)r_j(F_{m,s_j}(t)).
+\]
+Writing $v=F_{m,s_j}(t)$, its density relative to the forecast is
+\[
+ \frac{g_{m,j}(t)}{f_{m,s_j}(t)}
+ =1+\chi(t)r'_j(v)+\chi'(t)s_j h'(v)r_j(v).
+\]
+The first two terms lie strictly inside $[1/R,R]$ with uniform positive margin (possibly reduce $\eta$). The derivative $h'$ is bounded on the compact residual support. Choose $|\chi'|$ small enough that the last term is smaller than this margin. Outside the residual support the derivative perturbation vanishes. The result is a strictly positive smooth density satisfying \eqref{eq:density}; the CDF has the correct limits because the perturbation has compact support.
+
+For exact CC, set $s_1=K,s_2=1$, $\pi_1=p,\pi_2=1-p$. For exact TC, set $s_1=1,s_2=K$, $\pi_1=Kp/(Kp+1-p),\pi_2=1-\pi_1$. On the residual and cutoff supports both scales are active. The CC error is $\chi(t)\sum_j\pi_j r_j(a)$ and TC error is $\chi(t)\sum_j\pi_js_jr_j(a)/\sum_j\pi_js_j$. Under the respective source weighting the probability of the first regime is $p$, and $pr_1+(1-p)r_2=0$ identically. Outside these supports the residual is zero, regardless of which regimes are active. Thus source calibration holds globally, at every fixed level or threshold.
+
+On the cutoff plateau at $a=a_0$, as $\kappa\uparrow1$ and smoothing radius tends to zero, the first regime's outcome probability tends to $a_0+B$, and the second tends to $a_0-A$. The target probability of the first regime tends to $Kp/(Kp+1-p)$ in either direction (in fact this weight is fixed). The resulting error tends to the positive endpoint of \eqref{eq:point}. Continuous versions on open neighbourhoods of these fibres ensure that the values are approached in essential supremum, not just at a single null conditioning value. For the negative endpoint, construct at $1-a_0$ and replace the residuals by $-r_j(1-v)$: the derivative margins are preserved and the error changes sign.
+
+The same argument permits a smooth absolutely continuous parameter law. Replace the two point scales by smooth densities with disjoint compact supports near $1$ and $K$, inside $(1,K)$; each regime uses the same residual across its support. The scale-weighted regime probabilities use the two mean scales, so use their ratio in the mixing probabilities. This ratio tends to $K$. Replace uniform $M$ by an independent smooth density constant on a sufficiently wide plateau containing all active locations; its common density cancels in the conditional weights. All validity and cancellation arguments remain true. The resulting conditional outcome densities are smooth in the outcome; on disjoint scale supports their parameter dependence can also be extended smoothly by interpolation. This proves sharpness even within these smooth families. No fixed $L$ or prescribed joint parameter distribution is required or claimed.
+
+\section{Implications and checks}
+For fixed $R$, even an unrestricted scale ratio leaves the maximum error bounded by $(R-1)/(R+1)$, approached as $K\to\infty$. For fixed $K$, $R\to\infty$ recovers the unconstrained bound of \cite{r09}. For $R=2,K=2$, the sharp supremum is $(3-2\sqrt2)/2$, about 8.58 percentage points, over varying forecast-parameter laws, not the particular uniform rectangle of \cite{ep}. For $R=2,K=81$ it is $80/249$, about 32.13 points. A common strictly increasing smooth transformation of outcome and forecast, e.g.\ exponentiation, preserves the conditional calibration properties and density ratio (Jacobian cancels), so the construction also supplies nonnegative lognormal forecast examples with $K$ interpreted in log space.
+
+The companion verifier checks exact rational two-regime constructions and slopes, the maximizer formula by rational grid comparisons, independent finite-fibre linear programs, and Gaussian derivative and cancellation identities numerically. The proofs establish the supremum, not the numerical checks.
+
+\section{Prior art and limitations}
+The original prior-art manuscript source \cite{ep} was read directly, particularly the Gaussian examples, Proposition 7.2 and closing limits. The scale reweighting and odds bounds are established there and in \cite{cf}. The additional density-ratio constrained sharp envelope and globally feasible Gaussian extremizing construction are the contribution here. The targeted English search did not locate an identical theorem, but is not exhaustive. The result concerns population conditional discrepancies, not average errors, a fixed Gaussian parameter law, Gaussian conditional truth, operational effect sizes, or actual precipitation hindcasts. There is no external peer review or certified worldwide priority.
+
+\paragraph{Attribution and rights.} Jingkun Zhang is the accountable human author. ChatGPT assisted literature screening, mathematical derivation, verification and drafting. AI systems are not scholarly authors. Original text and documentation CC BY 4.0; original code MIT, to the extent rights held.
+\begin{thebibliography}{9}
+\bibitem{ep} Anonymous (2026). Quantile and threshold calibration separate even for Gaussian forecasts. Evidence Press, Nov.\ 15. \href{https://doi.org/10.5281/zenodo.24259222}{doi:10.5281/zenodo.24259222}. Sections 3, 7 and 8.
+\bibitem{r09} J. Zhang (2026). Sharp global separation of conditional quantile and threshold calibration. \href{https://doi.org/10.5281/zenodo.24718223}{doi:10.5281/zenodo.24718223}.
+\bibitem{gr} T. Gneiting and J. Resin (2023). Regression diagnostics meets forecast evaluation: conditional calibration, reliability diagrams, and coefficient of determination. \emph{Electronic Journal of Statistics}, 17, 3226--3286. \href{https://doi.org/10.1214/23-EJS2180}{doi:10.1214/23-EJS2180}.
+\bibitem{cf} S. N. Cohen and E. Fausti (2024). Hyperbolic contractivity and the Hilbert metric on probability measures. \href{https://arxiv.org/abs/2309.02413}{arXiv:2309.02413v2}.
+\end{thebibliography}
+\end{document}

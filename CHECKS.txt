@@ -1,0 +1,5 @@
+Exact rational constructions: 432 ; level checks: 21600
+Exact global-max grid comparisons: 19980
+Independent fibre LP checks: 300; maximum bound violation: 0
+Gaussian CDF derivative and cancellation checks: 4000
+PASS

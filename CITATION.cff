@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research note and reproducibility package."
+title: "Sharp calibration gaps for Gaussian forecasts under bounded density distortion"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/gaussian-calibration-density-distortion-bounds"
+abstract: "We establish sharp worst-case conditional quantile versus threshold calibration gaps for Gaussian forecasts with scale ratio K and conditional outcome-to-forecast density ratio in [1/R,R]. The supremum in either direction is (1-1/R)(sqrt(K)-1)/(sqrt(K)+1) for K<=R^2 and (R-1)(K-1)/((R+1)(K+R)) otherwise. Explicit globally calibrated extremizing sequences have smooth conditional densities and may have a smooth continuous forecast-parameter law. The parameter law and location range may vary; no fixed parameter law, Gaussian truth, empirical improvement or worldwide priority claim."
